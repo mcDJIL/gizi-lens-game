@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Tangkap Gizi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="stage" id="stage">
+      <canvas id="c" aria-label="Area permainan"></canvas>
+
+      <div class="hud" id="hud" hidden>
+        <div class="hud-top">
+          <div class="score">
+            <span class="lbl">Skor</span>
+            <b id="score">0</b>
+          </div>
+          <div class="time">
+            <div class="bar"><i id="timebar"></i></div>
+            <span id="timeTxt">45</span>
+          </div>
+          <div class="lives" id="lives" aria-label="Nyawa"></div>
+        </div>
+        <div class="fact" id="fact" role="status">
+          <div class="em" id="factEm"></div>
+          <b id="factTitle"></b>
+          <span id="factText"></span>
+        </div>
+        <div class="combo" id="combo"></div>
+      </div>
+
+      <button
+        class="icon-btn"
+        id="snd"
+        aria-pressed="false"
+        aria-label="Matikan suara"
+        title="Suara"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M4 9v6h4l5 4V5L8 9z" />
+          <path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" />
+          <path class="cross" d="M17 9l5 6M22 9l-5 6" />
+        </svg>
+      </button>
+
+      <section class="panel" id="start">
+        <div class="panel-content">
+          <div class="brand">
+            <img class="logo" width="664" height="210" src="assets/gizilens.png" alt="GiziLens" />
+            <img
+              class="mascot"
+              width="470"
+              height="490"
+              src="assets/lensy-happy.svg"
+              alt="Lensy, maskot GiziLens, membawa keranjang"
+            />
+          </div>
+          <h1>Tangkap Gizi!</h1>
+          <p>
+            Geser Lensy untuk menangkap makanan sehat. Jangan sampai kena yang manis dan berminyak.
+          </p>
+          <div class="legend">
+            <div class="chip good">
+              <span class="e">🥕🍎🥛</span>
+              Tangkap
+            </div>
+            <div class="chip bad">
+              <span class="e">🍩🥤🍟</span>
+              Hindari
+            </div>
+          </div>
+          <button class="btn" id="play">Mulai main</button>
+          <div class="hint">Geser jari, gerakkan mouse, atau tekan tombol ← →</div>
+          <div class="tagline">GiziLens, See the Food, Know the Nutrition!</div>
+        </div>
+      </section>
+
+      <section class="panel" id="pause" hidden>
+        <div class="panel-content">
+          <h2>Jeda</h2>
+          <p>Permainan berhenti sebentar.</p>
+          <button class="btn" id="resume">Lanjut</button>
+        </div>
+      </section>
+
+      <section class="panel" id="over" hidden>
+        <div class="panel-content">
+          <h2 id="overTitle">Waktu habis!</h2>
+          <div class="big" id="finalScore">0</div>
+          <div class="badge" id="rank">Pemula Gizi</div>
+          <div class="stats">
+            <div>
+              <b id="stCaught">0</b>
+              <span>Sehat</span>
+            </div>
+            <div>
+              <b id="stCombo">0</b>
+              <span>Combo</span>
+            </div>
+            <div>
+              <b id="stJunk">0</b>
+              <span>Kena junk</span>
+            </div>
+          </div>
+          <div class="best" id="best"></div>
+          <button class="btn" id="again">Main lagi</button>
+          <div class="tagline">GiziLens, See the Food, Know the Nutrition!</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
